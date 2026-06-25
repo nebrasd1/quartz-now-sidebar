@@ -1,0 +1,67 @@
+.now-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0 0.75rem;
+
+  .now-sidebar__heading {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin: 0 0 0.125rem;
+  }
+
+  .now-sidebar__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .now-sidebar__label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  .now-sidebar__entries {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 0.625rem;
+  }
+
+  .now-sidebar__entry {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--darkgray);
+
+    a {
+      color: var(--secondary);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    span {
+      color: var(--darkgray);
+    }
+  }
+
+  .now-sidebar__link {
+    display: inline-block;
+    margin-top: 0.2rem;
+    font-size: 0.73rem;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+}
