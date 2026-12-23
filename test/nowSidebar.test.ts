@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render } from "preact-render-to-string";
 import { h } from "preact";
 import type { QuartzComponentProps, QuartzPluginData } from "@quartz-community/types";
-import { parseWikiLink, toList, resolveEntry, NOW_SLUG } from "../src/components/nowUtils";
+import { parseWikiLink, toList, resolveEntry, updatedDay, NOW_SLUG } from "../src/components/nowUtils";
 import NowSidebarConstructor from "../src/components/NowSidebar";
 import { makeFile, makeNowFile } from "./helpers";
 
@@ -207,5 +207,27 @@ describe("NowSidebar component", () => {
     );
     expect(html).toContain("Jury Duty Presents");
     expect(html).toContain('href="/media/jury-duty-presents-(2023–2026)"');
+  });
+});
+
+describe("the page's date", () => {
+  it("shows `updated`, and prefers it to `modified`", () => {
+    const html = renderNow({ reading: "A", updated: "2026-12-25", modified: "2026-06-25" });
+    expect(html).toContain("as of Dec 25, 2026");
+    expect(html).toContain('data-updated="2026-12-25"');
+    expect(html).toContain('data-max-age-days="35"');
+  });
+
+  it("falls back to `modified`, and reads parsed dates and timestamps", () => {
+    expect(updatedDay({ modified: "2026-06-25" })).toBe("2026-06-25");
+    expect(updatedDay({ updated: new Date("2026-12-25") })).toBe("2026-12-25");
+    expect(updatedDay({ updated: "2026-12-25T10:00:00Z" })).toBe("2026-12-25");
+  });
+
+  it("shows no date, and never hides, without one", () => {
+    expect(updatedDay({ updated: "someday" })).toBeUndefined();
+    const html = renderNow({ reading: "A" });
+    expect(html).not.toContain("as of");
+    expect(html).not.toContain("data-updated");
   });
 });

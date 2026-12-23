@@ -63,3 +63,22 @@ export const STATUS_FIELDS = [
   { key: "listening", label: "Listening" },
   { key: "thinking", label: "Thinking about" },
 ] as const;
+
+/** The page's date as YYYY-MM-DD: `updated`, else `modified`. */
+export function updatedDay(frontmatter: Record<string, unknown>): string | undefined {
+  for (const value of [frontmatter["updated"], frontmatter["modified"]]) {
+    const text = value instanceof Date ? value.toISOString() : String(value ?? "");
+    const day = /^\d{4}-\d{2}-\d{2}/.exec(text.trim())?.[0];
+    if (day && !Number.isNaN(Date.parse(day))) return day;
+  }
+  return undefined;
+}
+
+export function formatDay(day: string, locale: string): string {
+  return new Date(day).toLocaleDateString(locale, {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}

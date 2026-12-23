@@ -29,4 +29,9 @@ declare const STATUS_FIELDS: readonly [{
     readonly label: "Thinking about";
 }];
 
-export { NOW_SLUG as N, type ResolvedEntry as R, STATUS_FIELDS as S, type WikiLink as W, parseWikiLink as p, resolveEntry as r, toList as t };
+interface NowSidebarOptions {
+    /** Hide the block once the page's date is older than this many days. */
+    maxAgeDays: number;
+}
+
+export { type NowSidebarOptions as N, type ResolvedEntry as R, STATUS_FIELDS as S, type WikiLink as W, NOW_SLUG as a, parseWikiLink as p, resolveEntry as r, toList as t };

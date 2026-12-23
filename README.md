@@ -20,6 +20,17 @@ PLAYING
 → Now
 ```
 
+## Date and staleness
+
+The block shows the page's date under the heading, from `updated` in the frontmatter (or `modified` if there's no `updated`). Once that date is more than 35 days old, the block hides itself. The check runs in the browser, so it works even if the site hasn't been rebuilt. Without a date, it always shows.
+
+Change the limit in `quartz.config.yaml`:
+
+```yaml
+options:
+  maxAgeDays: 60
+```
+
 ## Installation
 
 ```bash
