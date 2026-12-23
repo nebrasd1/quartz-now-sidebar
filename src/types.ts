@@ -16,5 +16,6 @@ export type {
 export type { WikiLink, ResolvedEntry } from "./components/nowUtils";
 
 export interface NowSidebarOptions {
-  // Reserved for future options (e.g. custom Now.md slug)
+  /** Hide the block once the page's date is older than this many days. */
+  maxAgeDays: number;
 }

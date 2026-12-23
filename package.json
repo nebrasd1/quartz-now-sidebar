@@ -1,6 +1,6 @@
 {
   "name": "quartz-now-sidebar",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Now status sidebar component for Quartz v5 — renders reading/watching/playing/listening/thinking from Now.md frontmatter",
   "type": "module",
   "license": "MIT",
@@ -88,12 +88,14 @@
     "name": "quartz-now-sidebar",
     "displayName": "Now Sidebar",
     "category": "component",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "quartzVersion": ">=5.0.0",
     "dependencies": [],
     "defaultOrder": 50,
     "defaultEnabled": true,
-    "defaultOptions": {},
+    "defaultOptions": {
+      "maxAgeDays": 35
+    },
     "optionSchema": {},
     "components": {
       "NowSidebar": {

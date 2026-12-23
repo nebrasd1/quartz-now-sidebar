@@ -4,6 +4,16 @@
   gap: 0.5rem;
   padding: 0.5rem 0 0.75rem;
 
+  &[hidden] {
+    display: none;
+  }
+
+  .now-sidebar__date {
+    font-size: 0.7rem;
+    color: var(--gray);
+    margin-top: -0.4rem;
+  }
+
   .now-sidebar__heading {
     font-size: 0.7rem;
     font-weight: 700;
